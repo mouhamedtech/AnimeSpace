@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Anime Space — المشاهدة</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" class="logo"><circle cx="32" cy="32" r="30" fill="#8b5cf6"/></svg>
+      <span>Anime Space</span>
+    </a>
+    <nav class="nav-actions">
+      <button id="favBtn" class="btn">⭐ إضافة للمفضلة</button>
+      <button id="laterBtn" class="btn">🕒 شاهد لاحقًا</button>
+    </nav>
+  </header>
+
+  <main class="container watch">
+    <div class="player-wrap">
+      <video id="player" controls preload="metadata" poster="" playsinline></video>
+      <div class="player-actions">
+        <button id="prevEp" class="btn ghost">◀ الحلقة السابقة</button>
+        <button id="nextEp" class="btn ghost">الحلقة التالية ▶</button>
+      </div>
+      <div id="description" class="desc"></div>
+    </div>
+
+    <aside class="episodes">
+      <h3>الحلقات</h3>
+      <div id="episodeList" class="episode-list"></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Anime Space</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

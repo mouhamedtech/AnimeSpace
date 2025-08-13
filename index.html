@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anime Space — الرئيسية</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="مشاهدة أنمي — بحث، تصفية، مفضلة، شاهد لاحقًا" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Anime Space">
+      <svg viewBox="0 0 64 64" class="logo" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30" fill="url(#g)"/>
+        <path d="M20 40 L32 18 L44 40 Z" fill="white" opacity=".95"/>
+      </svg>
+      <span>Anime Space</span>
+    </a>
+    <nav class="nav-actions">
+      <button id="themeToggle" class="btn" aria-label="تبديل النمط">🌓</button>
+      <a class="btn ghost" href="favorites.html">المفضلة</a>
+      <a class="btn ghost" href="watchlater.html">شاهد لاحقًا</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="filters">
+      <div class="input-group">
+        <label for="search">بحث</label>
+        <input id="search" type="search" placeholder="ابحث عن أنمي، موسم، أو تصنيف…" autocomplete="off">
+      </div>
+      <div class="grid-3">
+        <div class="input-group">
+          <label for="genre">النوع</label>
+          <select id="genre">
+            <option value="">الكل</option>
+            <option>أكشن</option>
+            <option>مغامرة</option>
+            <option>كوميدي</option>
+            <option>دراما</option>
+            <option>خارق للطبيعة</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="status">الحالة</label>
+          <select id="status">
+            <option value="">الكل</option>
+            <option>مستمر</option>
+            <option>مكتمل</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="sort">الترتيب</label>
+          <select id="sort">
+            <option value="trending">الأكثر رواجًا</option>
+            <option value="new">الأحدث إضافة</option>
+            <option value="az">أبجديًا</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">العناوين</h2>
+      <div id="cards" class="cards"></div>
+      <div id="emptyState" class="empty hidden">
+        <p>لا نتائج مطابقة لبحثك… جرّب كلمات أقل أو تصفية مختلفة.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Anime Space — قالب تعليمي.</p>
+    <p class="muted">استخدم مصادر مرخّصة فقط لعرض المحتوى.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
